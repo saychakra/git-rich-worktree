@@ -16,7 +16,7 @@ Install globally so `wt` is available as a direct command from anywhere:
 uv tool install .
 
 # Or directly from git
-uv tool install git+https://github.com/<your-username>/wt.git
+uv tool install git+https://github.com/saychakra/git-rich-worktree.git
 ```
 
 ### Using `pipx`
