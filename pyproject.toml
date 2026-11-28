@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "wtl"
+name = "wt"
 version = "0.1.0"
 description = "A prettier `git worktree list`"
 readme = "README.md"
@@ -13,5 +13,4 @@ dependencies = [
 ]
 
 [project.scripts]
-wt = "wtl.main:main"
-wtl = "wtl.main:main"
+wt = "wt.main:main"

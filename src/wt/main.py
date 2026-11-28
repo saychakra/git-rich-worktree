@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""wtl: a prettier `git worktree list`. Requires: pip install rich"""
+"""wt: a prettier `git worktree list`. Requires: pip install rich"""
 
 import subprocess
 from pathlib import Path
