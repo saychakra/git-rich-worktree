@@ -1,6 +1,6 @@
 # wt
 
-A prettier `git worktree list`, rewritten in Rust.
+A prettier `git worktree list`. All major git worktree operations are would still use the basic syntax, this is just for a better view of the different git worktrees.
 
 ## Installation
 
