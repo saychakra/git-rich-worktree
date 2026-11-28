@@ -1,4 +1,4 @@
-# wtl
+# wt
 
 A prettier `git worktree list`.
 
