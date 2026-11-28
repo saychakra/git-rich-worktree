@@ -6,6 +6,12 @@ A prettier `git worktree list`, rewritten in Rust.
 
 Install globally so `wt` is available as a direct command from anywhere:
 
+### Prebuilt binary (macOS & Linux)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/saychakra/git-rich-worktree/main/install.sh | sh
+```
+
 ### Using `cargo`
 
 ```bash
@@ -27,5 +33,9 @@ wt
 ## Uninstall
 
 ```bash
+# If installed via install.sh
+rm -f ~/.local/bin/wt
+
+# If installed via cargo
 cargo uninstall wt
 ```
