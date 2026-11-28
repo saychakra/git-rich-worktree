@@ -1,0 +1,17 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "wtl"
+version = "0.1.0"
+description = "A prettier `git worktree list`"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "rich>=15.0.0",
+]
+
+[project.scripts]
+wt = "wtl.main:main"
+wtl = "wtl.main:main"
