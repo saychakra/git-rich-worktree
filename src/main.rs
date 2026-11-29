@@ -54,17 +54,16 @@ impl StyledText {
         if !color {
             return self.spans.iter().map(|s| s.text.as_str()).collect();
         }
-        let mut out = String::new();
-        for span in &self.spans {
-            if span.ansi.is_empty() {
-                out.push_str(&span.text);
-            } else {
-                out.push_str(span.ansi);
-                out.push_str(&span.text);
-                out.push_str("\x1b[0m");
-            }
-        }
-        out
+        self.spans
+            .iter()
+            .map(|span| {
+                if span.ansi.is_empty() {
+                    span.text.clone()
+                } else {
+                    format!("{}{}\x1b[0m", span.ansi, span.text)
+                }
+            })
+            .collect()
     }
 }
 
@@ -121,14 +120,9 @@ fn parse_worktrees(porcelain: &str) -> Vec<RawWorktree> {
 }
 
 fn shorten_home(path: &str, home: Option<&str>) -> String {
-    if let Some(h) = home {
-        if !h.is_empty() {
-            if let Some(rest) = path.strip_prefix(h) {
-                return format!("~{rest}");
-            }
-        }
-    }
-    path.to_string()
+    home.filter(|h| !h.is_empty())
+        .and_then(|h| path.strip_prefix(h))
+        .map_or_else(|| path.to_string(), |rest| format!("~{rest}"))
 }
 
 fn build_row(wt: &RawWorktree, here: &str, home: Option<&str>) -> RowData {
@@ -184,17 +178,8 @@ fn build_row(wt: &RawWorktree, here: &str, home: Option<&str>) -> RowData {
         StyledText::single("-", DIM)
     };
 
-    let age = if age_raw.is_empty() {
-        "-".to_string()
-    } else {
-        age_raw
-    };
-
-    let marker = if wt.path == here {
-        "*".to_string()
-    } else {
-        String::new()
-    };
+    let age = if age_raw.is_empty() { "-".to_string() } else { age_raw };
+    let marker = if wt.path == here { "*" } else { "" }.to_string();
 
     let path = shorten_home(&wt.path, home);
 
@@ -209,11 +194,7 @@ fn build_row(wt: &RawWorktree, here: &str, home: Option<&str>) -> RowData {
 }
 
 fn style_border(s: &str, color: bool) -> String {
-    if color {
-        format!("{DIM}{s}\x1b[0m")
-    } else {
-        s.to_string()
-    }
+    if color { format!("{DIM}{s}\x1b[0m") } else { s.to_string() }
 }
 
 fn render_table(rows: &[RowData], color: bool) -> String {
@@ -280,16 +261,8 @@ fn draw_rule(
     right: &str,
     color: bool,
 ) -> String {
-    let mut line = String::from(left);
-    for (i, &w) in widths.iter().enumerate() {
-        for _ in 0..(w + 2) {
-            line.push_str(fill);
-        }
-        if i + 1 < widths.len() {
-            line.push_str(mid);
-        }
-    }
-    line.push_str(right);
+    let segments: Vec<String> = widths.iter().map(|w| fill.repeat(w + 2)).collect();
+    let line = format!("{left}{}{right}", segments.join(mid));
     style_border(&line, color)
 }
 
@@ -301,10 +274,7 @@ fn draw_row(cells: &[StyledText; 6], widths: &[usize; 6], sep: &str, color: bool
         let pad = widths[i].saturating_sub(cell.display_width());
         line.push(' ');
         line.push_str(&cell.render(color));
-        for _ in 0..pad {
-            line.push(' ');
-        }
-        line.push(' ');
+        line.push_str(&" ".repeat(pad + 1));
         line.push_str(&border_sep);
     }
     line
